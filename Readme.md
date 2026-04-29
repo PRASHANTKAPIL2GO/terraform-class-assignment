@@ -1,12 +1,31 @@
-prashant@prashant-INVALID:~/Downloads/devops final assignment$ terraform apply
+prashant@prashant-INVALID:~/Documents/terraform-project$ terraform apply
+module.MyVPC.aws_eip.nat: Refreshing state... [id=eipalloc-079febc7818b9afc8]
+module.MyVPC.aws_vpc.main_vpc: Refreshing state... [id=vpc-0b179596c862f9a05]
+module.MyVPC.aws_internet_gateway.main_igw: Refreshing state... [id=igw-0d0b31db3693911ec]
+module.MyVPC.aws_subnet.public_subnet_2: Refreshing state... [id=subnet-027f3dd27bf339e96]
+module.MyVPC.aws_subnet.public_subnet_1: Refreshing state... [id=subnet-045033f7b315cd2e1]
+module.MyVPC.aws_subnet.private_subnet_1: Refreshing state... [id=subnet-05c7ba45674f5c312]
+module.MyVPC.aws_subnet.private_subnet_2: Refreshing state... [id=subnet-0c4f0287287d6720e]
+module.MyEC2.aws_security_group.ec2_sg: Refreshing state... [id=sg-098d74bbeee626f28]
+module.MyALB.aws_security_group.alb: Refreshing state... [id=sg-051b5612fe77d8884]
+module.MyVPC.aws_route_table.public_rt: Refreshing state... [id=rtb-0778d63bbbf4dfb28]
+module.MyVPC.aws_nat_gateway.main: Refreshing state... [id=nat-0fcb950e7e455671c]
+module.MyVPC.aws_route_table_association.public_subnet_2: Refreshing state... [id=rtbassoc-0e0f785a1ac9ade59]
+module.MyVPC.aws_route_table_association.public_subnet_1: Refreshing state... [id=rtbassoc-0c8d050328adf1611]
+module.MyVPC.aws_route_table.private_rt: Refreshing state... [id=rtb-007a6fe60aedcc3c0]
+module.MyALB.aws_vpc_security_group_egress_rule.alb_allow_all_ipv4: Refreshing state... [id=sgr-092fd38ac5a2bdbd1]
+module.MyALB.aws_vpc_security_group_ingress_rule.alb_allow_http_ipv4: Refreshing state... [id=sgr-049cbcdcebf600580]
+module.MyVPC.aws_route_table_association.private_subnet_2: Refreshing state... [id=rtbassoc-0117c4b104cbbe707]
+module.MyVPC.aws_route_table_association.private_subnet_1: Refreshing state... [id=rtbassoc-04e8b294c2e3e5c84]
 
-Terraform used the selected providers to generate the following execution plan. Resource actions are
-indicated with the following symbols:
+Terraform used the selected providers to generate the following
+execution plan. Resource actions are indicated with the following
+symbols:
   + create
 
 Terraform will perform the following actions:
 
-  # module.ITSALB.aws_lb.main will be created
+  # module.MyALB.aws_lb.main will be created
   + resource "aws_lb" "main" {
       + arn                                                          = (known after apply)
       + arn_suffix                                                   = (known after apply)
@@ -26,13 +45,18 @@ Terraform will perform the following actions:
       + internal                                                     = false
       + ip_address_type                                              = (known after apply)
       + load_balancer_type                                           = "application"
-      + name                                                         = (known after apply)
+      + name                                                         = "main-alb"
       + name_prefix                                                  = (known after apply)
       + preserve_host_header                                         = false
-      + region                                                       = "ap-northeast-2"
+      + region                                                       = "us-east-1"
       + secondary_ips_auto_assigned_per_subnet                       = (known after apply)
-      + security_groups                                              = (known after apply)
-      + subnets                                                      = (known after apply)
+      + security_groups                                              = [
+          + "sg-051b5612fe77d8884",
+        ]
+      + subnets                                                      = [
+          + "subnet-027f3dd27bf339e96",
+          + "subnet-045033f7b315cd2e1",
+        ]
       + tags                                                         = {
           + "Environment" = "production"
           + "Name"        = "main-alb"
@@ -53,14 +77,14 @@ Terraform will perform the following actions:
       + subnet_mapping (known after apply)
     }
 
-  # module.ITSALB.aws_lb_listener.http will be created
+  # module.MyALB.aws_lb_listener.http will be created
   + resource "aws_lb_listener" "http" {
       + arn                                                                   = (known after apply)
       + id                                                                    = (known after apply)
       + load_balancer_arn                                                     = (known after apply)
       + port                                                                  = 80
       + protocol                                                              = "HTTP"
-      + region                                                                = "ap-northeast-2"
+      + region                                                                = "us-east-1"
       + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
       + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
       + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
@@ -93,7 +117,7 @@ Terraform will perform the following actions:
       + mutual_authentication (known after apply)
     }
 
-  # module.ITSALB.aws_lb_target_group.main will be created
+  # module.MyALB.aws_lb_target_group.main will be created
   + resource "aws_lb_target_group" "main" {
       + arn                                = (known after apply)
       + arn_suffix                         = (known after apply)
@@ -106,14 +130,14 @@ Terraform will perform the following actions:
       + load_balancing_algorithm_type      = (known after apply)
       + load_balancing_anomaly_mitigation  = (known after apply)
       + load_balancing_cross_zone_enabled  = (known after apply)
-      + name                               = (known after apply)
+      + name                               = "main-alb-tg"
       + name_prefix                        = (known after apply)
       + port                               = 80
       + preserve_client_ip                 = (known after apply)
       + protocol                           = "HTTP"
       + protocol_version                   = (known after apply)
       + proxy_protocol_v2                  = false
-      + region                             = "ap-northeast-2"
+      + region                             = "us-east-1"
       + slow_start                         = 0
       + tags                               = {
           + "Environment" = "production"
@@ -124,7 +148,7 @@ Terraform will perform the following actions:
           + "Name"        = "main-alb-tg"
         }
       + target_type                        = "instance"
-      + vpc_id                             = (known after apply)
+      + vpc_id                             = "vpc-0b179596c862f9a05"
 
       + health_check {
           + enabled             = true
@@ -156,58 +180,9 @@ Terraform will perform the following actions:
       + target_health_state (known after apply)
     }
 
-  # module.ITSALB.aws_security_group.alb will be created
-  + resource "aws_security_group" "alb" {
-      + arn                    = (known after apply)
-      + description            = "Managed by Terraform"
-      + egress                 = (known after apply)
-      + id                     = (known after apply)
-      + ingress                = (known after apply)
-      + name                   = "alb-sg"
-      + name_prefix            = (known after apply)
-      + owner_id               = (known after apply)
-      + region                 = "ap-northeast-2"
-      + revoke_rules_on_delete = false
-      + tags                   = {
-          + "Environment" = "production"
-          + "Name"        = "alb-sg"
-        }
-      + tags_all               = {
-          + "Environment" = "production"
-          + "Name"        = "alb-sg"
-        }
-      + vpc_id                 = (known after apply)
-    }
-
-  # module.ITSALB.aws_vpc_security_group_egress_rule.alb_allow_all_ipv4 will be created
-  + resource "aws_vpc_security_group_egress_rule" "alb_allow_all_ipv4" {
-      + arn                    = (known after apply)
-      + cidr_ipv4              = "0.0.0.0/0"
-      + id                     = (known after apply)
-      + ip_protocol            = "-1"
-      + region                 = "ap-northeast-2"
-      + security_group_id      = (known after apply)
-      + security_group_rule_id = (known after apply)
-      + tags_all               = {}
-    }
-
-  # module.ITSALB.aws_vpc_security_group_ingress_rule.alb_allow_http_ipv4 will be created
-  + resource "aws_vpc_security_group_ingress_rule" "alb_allow_http_ipv4" {
-      + arn                    = (known after apply)
-      + cidr_ipv4              = "0.0.0.0/0"
-      + from_port              = 80
-      + id                     = (known after apply)
-      + ip_protocol            = "tcp"
-      + region                 = "ap-northeast-2"
-      + security_group_id      = (known after apply)
-      + security_group_rule_id = (known after apply)
-      + tags_all               = {}
-      + to_port                = 80
-    }
-
-  # module.ITSEC2.aws_instance.ec2_server_1 will be created
-  + resource "aws_instance" "ec2_server_1" {
-      + ami                                  = "ami-0c003e98ceffee43e"
+  # module.MyEC2.aws_instance.ec2_main_1 will be created
+  + resource "aws_instance" "ec2_main_1" {
+      + ami                                  = "ami-098e39bafa7e7303d"
       + arn                                  = (known after apply)
       + associate_public_ip_address          = (known after apply)
       + availability_zone                    = (known after apply)
@@ -239,17 +214,17 @@ Terraform will perform the following actions:
       + private_ip                           = (known after apply)
       + public_dns                           = (known after apply)
       + public_ip                            = (known after apply)
-      + region                               = "ap-northeast-2"
+      + region                               = "us-east-1"
       + secondary_private_ips                = (known after apply)
       + security_groups                      = (known after apply)
       + source_dest_check                    = true
       + spot_instance_request_id             = (known after apply)
-      + subnet_id                            = (known after apply)
+      + subnet_id                            = "subnet-05c7ba45674f5c312"
       + tags                                 = {
-          + "Name" = "ec2-server-1"
+          + "Name" = "ec2-main-1"
         }
       + tags_all                             = {
-          + "Name" = "ec2-server-1"
+          + "Name" = "ec2-main-1"
         }
       + tenancy                              = (known after apply)
       + user_data                            = <<-EOT
@@ -261,7 +236,9 @@ Terraform will perform the following actions:
         EOT
       + user_data_base64                     = (known after apply)
       + user_data_replace_on_change          = false
-      + vpc_security_group_ids               = (known after apply)
+      + vpc_security_group_ids               = [
+          + "sg-098d74bbeee626f28",
+        ]
 
       + capacity_reservation_specification (known after apply)
 
@@ -290,9 +267,9 @@ Terraform will perform the following actions:
       + secondary_network_interface (known after apply)
     }
 
-  # module.ITSEC2.aws_instance.ec2_server_2 will be created
-  + resource "aws_instance" "ec2_server_2" {
-      + ami                                  = "ami-0c003e98ceffee43e"
+  # module.MyEC2.aws_instance.ec2_main_2 will be created
+  + resource "aws_instance" "ec2_main_2" {
+      + ami                                  = "ami-098e39bafa7e7303d"
       + arn                                  = (known after apply)
       + associate_public_ip_address          = (known after apply)
       + availability_zone                    = (known after apply)
@@ -324,17 +301,17 @@ Terraform will perform the following actions:
       + private_ip                           = (known after apply)
       + public_dns                           = (known after apply)
       + public_ip                            = (known after apply)
-      + region                               = "ap-northeast-2"
+      + region                               = "us-east-1"
       + secondary_private_ips                = (known after apply)
       + security_groups                      = (known after apply)
       + source_dest_check                    = true
       + spot_instance_request_id             = (known after apply)
-      + subnet_id                            = (known after apply)
+      + subnet_id                            = "subnet-0c4f0287287d6720e"
       + tags                                 = {
-          + "Name" = "ec2-server-2"
+          + "Name" = "ec2-main-2"
         }
       + tags_all                             = {
-          + "Name" = "ec2-server-2"
+          + "Name" = "ec2-main-2"
         }
       + tenancy                              = (known after apply)
       + user_data                            = <<-EOT
@@ -346,7 +323,9 @@ Terraform will perform the following actions:
         EOT
       + user_data_base64                     = (known after apply)
       + user_data_replace_on_change          = false
-      + vpc_security_group_ids               = (known after apply)
+      + vpc_security_group_ids               = [
+          + "sg-098d74bbeee626f28",
+        ]
 
       + capacity_reservation_specification (known after apply)
 
@@ -375,338 +354,10 @@ Terraform will perform the following actions:
       + secondary_network_interface (known after apply)
     }
 
-  # module.ITSEC2.aws_security_group.ec2_sg will be created
-  + resource "aws_security_group" "ec2_sg" {
-      + arn                    = (known after apply)
-      + description            = "Managed by Terraform"
-      + egress                 = [
-          + {
-              + cidr_blocks      = [
-                  + "0.0.0.0/0",
-                ]
-              + from_port        = 0
-              + ipv6_cidr_blocks = []
-              + prefix_list_ids  = []
-              + protocol         = "-1"
-              + security_groups  = []
-              + self             = false
-              + to_port          = 0
-                # (1 unchanged attribute hidden)
-            },
-        ]
-      + id                     = (known after apply)
-      + ingress                = [
-          + {
-              + cidr_blocks      = [
-                  + "0.0.0.0/0",
-                ]
-              + from_port        = 80
-              + ipv6_cidr_blocks = []
-              + prefix_list_ids  = []
-              + protocol         = "tcp"
-              + security_groups  = []
-              + self             = false
-              + to_port          = 80
-                # (1 unchanged attribute hidden)
-            },
-        ]
-      + name                   = "ec2-sg"
-      + name_prefix            = (known after apply)
-      + owner_id               = (known after apply)
-      + region                 = "ap-northeast-2"
-      + revoke_rules_on_delete = false
-      + tags_all               = (known after apply)
-      + vpc_id                 = (known after apply)
-    }
-
-  # module.ITSVPC.aws_eip.nat will be created
-  + resource "aws_eip" "nat" {
-      + allocation_id        = (known after apply)
-      + arn                  = (known after apply)
-      + association_id       = (known after apply)
-      + carrier_ip           = (known after apply)
-      + customer_owned_ip    = (known after apply)
-      + domain               = "vpc"
-      + id                   = (known after apply)
-      + instance             = (known after apply)
-      + ipam_pool_id         = (known after apply)
-      + network_border_group = (known after apply)
-      + network_interface    = (known after apply)
-      + private_dns          = (known after apply)
-      + private_ip           = (known after apply)
-      + ptr_record           = (known after apply)
-      + public_dns           = (known after apply)
-      + public_ip            = (known after apply)
-      + public_ipv4_pool     = (known after apply)
-      + region               = "ap-northeast-2"
-      + tags                 = {
-          + "Name" = "first-gateway-eip"
-        }
-      + tags_all             = {
-          + "Name" = "first-gateway-eip"
-        }
-    }
-
-  # module.ITSVPC.aws_internet_gateway.whata_igw will be created
-  + resource "aws_internet_gateway" "whata_igw" {
-      + arn      = (known after apply)
-      + id       = (known after apply)
-      + owner_id = (known after apply)
-      + region   = "ap-northeast-2"
-      + tags     = {
-          + "Name" = "whata-igw"
-        }
-      + tags_all = {
-          + "Name" = "whata-igw"
-        }
-      + vpc_id   = (known after apply)
-    }
-
-  # module.ITSVPC.aws_nat_gateway.main will be created
-  + resource "aws_nat_gateway" "main" {
-      + allocation_id                      = (known after apply)
-      + association_id                     = (known after apply)
-      + auto_provision_zones               = (known after apply)
-      + auto_scaling_ips                   = (known after apply)
-      + availability_mode                  = (known after apply)
-      + connectivity_type                  = "public"
-      + id                                 = (known after apply)
-      + network_interface_id               = (known after apply)
-      + private_ip                         = (known after apply)
-      + public_ip                          = (known after apply)
-      + region                             = "ap-northeast-2"
-      + regional_nat_gateway_address       = (known after apply)
-      + regional_nat_gateway_auto_mode     = (known after apply)
-      + route_table_id                     = (known after apply)
-      + secondary_allocation_ids           = (known after apply)
-      + secondary_private_ip_address_count = (known after apply)
-      + secondary_private_ip_addresses     = (known after apply)
-      + subnet_id                          = (known after apply)
-      + tags                               = {
-          + "Name" = "first-gateway"
-        }
-      + tags_all                           = {
-          + "Name" = "first-gateway"
-        }
-      + vpc_id                             = (known after apply)
-    }
-
-  # module.ITSVPC.aws_route_table.private_rt will be created
-  + resource "aws_route_table" "private_rt" {
-      + arn              = (known after apply)
-      + id               = (known after apply)
-      + owner_id         = (known after apply)
-      + propagating_vgws = (known after apply)
-      + region           = "ap-northeast-2"
-      + route            = [
-          + {
-              + cidr_block                 = "0.0.0.0/0"
-              + nat_gateway_id             = (known after apply)
-                # (11 unchanged attributes hidden)
-            },
-        ]
-      + tags_all         = (known after apply)
-      + vpc_id           = (known after apply)
-    }
-
-  # module.ITSVPC.aws_route_table.public_rt will be created
-  + resource "aws_route_table" "public_rt" {
-      + arn              = (known after apply)
-      + id               = (known after apply)
-      + owner_id         = (known after apply)
-      + propagating_vgws = (known after apply)
-      + region           = "ap-northeast-2"
-      + route            = [
-          + {
-              + cidr_block                 = "0.0.0.0/0"
-              + gateway_id                 = (known after apply)
-                # (11 unchanged attributes hidden)
-            },
-        ]
-      + tags_all         = (known after apply)
-      + vpc_id           = (known after apply)
-    }
-
-  # module.ITSVPC.aws_route_table_association.private_subnet_1 will be created
-  + resource "aws_route_table_association" "private_subnet_1" {
-      + id             = (known after apply)
-      + region         = "ap-northeast-2"
-      + route_table_id = (known after apply)
-      + subnet_id      = (known after apply)
-    }
-
-  # module.ITSVPC.aws_route_table_association.private_subnet_2 will be created
-  + resource "aws_route_table_association" "private_subnet_2" {
-      + id             = (known after apply)
-      + region         = "ap-northeast-2"
-      + route_table_id = (known after apply)
-      + subnet_id      = (known after apply)
-    }
-
-  # module.ITSVPC.aws_route_table_association.public_subnet_1 will be created
-  + resource "aws_route_table_association" "public_subnet_1" {
-      + id             = (known after apply)
-      + region         = "ap-northeast-2"
-      + route_table_id = (known after apply)
-      + subnet_id      = (known after apply)
-    }
-
-  # module.ITSVPC.aws_route_table_association.public_subnet_2 will be created
-  + resource "aws_route_table_association" "public_subnet_2" {
-      + id             = (known after apply)
-      + region         = "ap-northeast-2"
-      + route_table_id = (known after apply)
-      + subnet_id      = (known after apply)
-    }
-
-  # module.ITSVPC.aws_subnet.private_subnet_1 will be created
-  + resource "aws_subnet" "private_subnet_1" {
-      + arn                                            = (known after apply)
-      + assign_ipv6_address_on_creation                = false
-      + availability_zone                              = "ap-northeast-2a"
-      + availability_zone_id                           = (known after apply)
-      + cidr_block                                     = "10.0.3.0/24"
-      + enable_dns64                                   = false
-      + enable_resource_name_dns_a_record_on_launch    = false
-      + enable_resource_name_dns_aaaa_record_on_launch = false
-      + id                                             = (known after apply)
-      + ipv6_cidr_block                                = (known after apply)
-      + ipv6_cidr_block_association_id                 = (known after apply)
-      + ipv6_native                                    = false
-      + map_public_ip_on_launch                        = false
-      + owner_id                                       = (known after apply)
-      + private_dns_hostname_type_on_launch            = (known after apply)
-      + region                                         = "ap-northeast-2"
-      + tags                                           = {
-          + "Name" = "Private-subnet-1"
-        }
-      + tags_all                                       = {
-          + "Name" = "Private-subnet-1"
-        }
-      + vpc_id                                         = (known after apply)
-    }
-
-  # module.ITSVPC.aws_subnet.private_subnet_2 will be created
-  + resource "aws_subnet" "private_subnet_2" {
-      + arn                                            = (known after apply)
-      + assign_ipv6_address_on_creation                = false
-      + availability_zone                              = "ap-northeast-2b"
-      + availability_zone_id                           = (known after apply)
-      + cidr_block                                     = "10.0.4.0/24"
-      + enable_dns64                                   = false
-      + enable_resource_name_dns_a_record_on_launch    = false
-      + enable_resource_name_dns_aaaa_record_on_launch = false
-      + id                                             = (known after apply)
-      + ipv6_cidr_block                                = (known after apply)
-      + ipv6_cidr_block_association_id                 = (known after apply)
-      + ipv6_native                                    = false
-      + map_public_ip_on_launch                        = false
-      + owner_id                                       = (known after apply)
-      + private_dns_hostname_type_on_launch            = (known after apply)
-      + region                                         = "ap-northeast-2"
-      + tags                                           = {
-          + "Name" = "Private-subnet-2"
-        }
-      + tags_all                                       = {
-          + "Name" = "Private-subnet-2"
-        }
-      + vpc_id                                         = (known after apply)
-    }
-
-  # module.ITSVPC.aws_subnet.public_subnet_1 will be created
-  + resource "aws_subnet" "public_subnet_1" {
-      + arn                                            = (known after apply)
-      + assign_ipv6_address_on_creation                = false
-      + availability_zone                              = "ap-northeast-2a"
-      + availability_zone_id                           = (known after apply)
-      + cidr_block                                     = "10.0.1.0/24"
-      + enable_dns64                                   = false
-      + enable_resource_name_dns_a_record_on_launch    = false
-      + enable_resource_name_dns_aaaa_record_on_launch = false
-      + id                                             = (known after apply)
-      + ipv6_cidr_block                                = (known after apply)
-      + ipv6_cidr_block_association_id                 = (known after apply)
-      + ipv6_native                                    = false
-      + map_public_ip_on_launch                        = true
-      + owner_id                                       = (known after apply)
-      + private_dns_hostname_type_on_launch            = (known after apply)
-      + region                                         = "ap-northeast-2"
-      + tags                                           = {
-          + "Name" = "public-subnet-1"
-        }
-      + tags_all                                       = {
-          + "Name" = "public-subnet-1"
-        }
-      + vpc_id                                         = (known after apply)
-    }
-
-  # module.ITSVPC.aws_subnet.public_subnet_2 will be created
-  + resource "aws_subnet" "public_subnet_2" {
-      + arn                                            = (known after apply)
-      + assign_ipv6_address_on_creation                = false
-      + availability_zone                              = "ap-northeast-2b"
-      + availability_zone_id                           = (known after apply)
-      + cidr_block                                     = "10.0.2.0/24"
-      + enable_dns64                                   = false
-      + enable_resource_name_dns_a_record_on_launch    = false
-      + enable_resource_name_dns_aaaa_record_on_launch = false
-      + id                                             = (known after apply)
-      + ipv6_cidr_block                                = (known after apply)
-      + ipv6_cidr_block_association_id                 = (known after apply)
-      + ipv6_native                                    = false
-      + map_public_ip_on_launch                        = true
-      + owner_id                                       = (known after apply)
-      + private_dns_hostname_type_on_launch            = (known after apply)
-      + region                                         = "ap-northeast-2"
-      + tags                                           = {
-          + "Name" = "public-subnet-2"
-        }
-      + tags_all                                       = {
-          + "Name" = "public-subnet-2"
-        }
-      + vpc_id                                         = (known after apply)
-    }
-
-  # module.ITSVPC.aws_vpc.super_vpc will be created
-  + resource "aws_vpc" "super_vpc" {
-      + arn                                  = (known after apply)
-      + cidr_block                           = "10.0.0.0/16"
-      + default_network_acl_id               = (known after apply)
-      + default_route_table_id               = (known after apply)
-      + default_security_group_id            = (known after apply)
-      + dhcp_options_id                      = (known after apply)
-      + enable_dns_hostnames                 = (known after apply)
-      + enable_dns_support                   = true
-      + enable_network_address_usage_metrics = (known after apply)
-      + id                                   = (known after apply)
-      + instance_tenancy                     = "default"
-      + ipv6_association_id                  = (known after apply)
-      + ipv6_cidr_block                      = (known after apply)
-      + ipv6_cidr_block_network_border_group = (known after apply)
-      + main_route_table_id                  = (known after apply)
-      + owner_id                             = (known after apply)
-      + region                               = "ap-northeast-2"
-      + tags                                 = {
-          + "Name" = "super-vpc"
-        }
-      + tags_all                             = {
-          + "Name" = "super-vpc"
-        }
-    }
-
-Plan: 23 to add, 0 to change, 0 to destroy.
+Plan: 5 to add, 0 to change, 0 to destroy.
 
 Changes to Outputs:
-  + PrivateSubnetIDs = [
-      + (known after apply),
-      + (known after apply),
-    ]
-  + PublicSubnetIDs  = [
-      + (known after apply),
-      + (known after apply),
-    ]
   + alb_dns_name     = (known after apply)
-  + vpc_id           = (known after apply)
 
 Do you want to perform these actions?
   Terraform will perform the actions described above.
@@ -714,94 +365,44 @@ Do you want to perform these actions?
 
   Enter a value: yes
 
-module.ITSVPC.aws_vpc.super_vpc: Creating...
-module.ITSVPC.aws_eip.nat: Creating...
-module.ITSVPC.aws_eip.nat: Creation complete after 2s [id=eipalloc-0c9a877093489f5d5]
-module.ITSVPC.aws_vpc.super_vpc: Creation complete after 4s [id=vpc-0d12b7652cc8ed005]
-module.ITSVPC.aws_internet_gateway.whata_igw: Creating...
-module.ITSVPC.aws_subnet.public_subnet_1: Creating...
-module.ITSVPC.aws_subnet.public_subnet_2: Creating...
-module.ITSVPC.aws_subnet.private_subnet_1: Creating...
-module.ITSVPC.aws_subnet.private_subnet_2: Creating...
-module.ITSEC2.aws_security_group.ec2_sg: Creating...
-module.ITSALB.aws_security_group.alb: Creating...
-module.ITSALB.aws_lb_target_group.main: Creating...
-module.ITSVPC.aws_internet_gateway.whata_igw: Creation complete after 2s [id=igw-0778c4342f9f4e840]
-module.ITSVPC.aws_route_table.public_rt: Creating...
-module.ITSVPC.aws_subnet.private_subnet_2: Creation complete after 3s [id=subnet-00a464f6482409f3d]
-module.ITSALB.aws_security_group.alb: Creation complete after 5s [id=sg-014fdbf987f3bcff9]
-module.ITSVPC.aws_route_table.public_rt: Creation complete after 3s [id=rtb-006634ce8ba509856]
-module.ITSALB.aws_vpc_security_group_ingress_rule.alb_allow_http_ipv4: Creating...
-module.ITSALB.aws_vpc_security_group_egress_rule.alb_allow_all_ipv4: Creating...
-module.ITSVPC.aws_subnet.private_subnet_1: Creation complete after 5s [id=subnet-06328d0fc91fb293b]
-module.ITSALB.aws_vpc_security_group_ingress_rule.alb_allow_http_ipv4: Creation complete after 0s [id=sgr-0b93d38699c7df5c5]
-module.ITSALB.aws_vpc_security_group_egress_rule.alb_allow_all_ipv4: Creation complete after 1s [id=sgr-0763b38987e44038f]
-module.ITSEC2.aws_security_group.ec2_sg: Creation complete after 7s [id=sg-01a7604e441da255d]
-module.ITSEC2.aws_instance.ec2_server_1: Creating...
-module.ITSEC2.aws_instance.ec2_server_2: Creating...
-module.ITSALB.aws_lb_target_group.main: Creation complete after 7s [id=arn:aws:elasticloadbalancing:ap-northeast-2:660815084882:targetgroup/tf-20260428142423200200000001/aa3f54097e05f01f]
-module.ITSVPC.aws_subnet.public_subnet_2: Still creating... [00m10s elapsed]
-module.ITSVPC.aws_subnet.public_subnet_1: Still creating... [00m10s elapsed]
-module.ITSVPC.aws_subnet.public_subnet_1: Creation complete after 13s [id=subnet-0836d4e7e061fdda3]
-module.ITSVPC.aws_route_table_association.public_subnet_1: Creating...
-module.ITSVPC.aws_nat_gateway.main: Creating...
-module.ITSVPC.aws_subnet.public_subnet_2: Creation complete after 13s [id=subnet-036e4afddacf1cfb9]
-module.ITSVPC.aws_route_table_association.public_subnet_2: Creating...
-module.ITSALB.aws_lb.main: Creating...
-module.ITSVPC.aws_route_table_association.public_subnet_2: Creation complete after 1s [id=rtbassoc-097a9ffec33d1f99f]
-module.ITSVPC.aws_route_table_association.public_subnet_1: Creation complete after 2s [id=rtbassoc-0965a5fbe7898fbfb]
-module.ITSEC2.aws_instance.ec2_server_1: Still creating... [00m10s elapsed]
-module.ITSEC2.aws_instance.ec2_server_2: Still creating... [00m10s elapsed]
-module.ITSEC2.aws_instance.ec2_server_1: Creation complete after 16s [id=i-0fbdc7772330d3850]
-module.ITSVPC.aws_nat_gateway.main: Still creating... [00m10s elapsed]
-module.ITSALB.aws_lb.main: Still creating... [00m10s elapsed]
-module.ITSEC2.aws_instance.ec2_server_2: Creation complete after 18s [id=i-0f1605192d2debabc]
-module.ITSVPC.aws_nat_gateway.main: Still creating... [00m20s elapsed]
-module.ITSALB.aws_lb.main: Still creating... [00m20s elapsed]
-module.ITSVPC.aws_nat_gateway.main: Still creating... [00m30s elapsed]
-module.ITSALB.aws_lb.main: Still creating... [00m30s elapsed]
-module.ITSVPC.aws_nat_gateway.main: Still creating... [00m40s elapsed]
-module.ITSALB.aws_lb.main: Still creating... [00m40s elapsed]
-module.ITSVPC.aws_nat_gateway.main: Still creating... [00m50s elapsed]
-module.ITSALB.aws_lb.main: Still creating... [00m50s elapsed]
-module.ITSVPC.aws_nat_gateway.main: Still creating... [01m00s elapsed]
-module.ITSALB.aws_lb.main: Still creating... [01m00s elapsed]
-module.ITSVPC.aws_nat_gateway.main: Still creating... [01m10s elapsed]
-module.ITSALB.aws_lb.main: Still creating... [01m10s elapsed]
-module.ITSVPC.aws_nat_gateway.main: Still creating... [01m20s elapsed]
-module.ITSALB.aws_lb.main: Still creating... [01m20s elapsed]
-module.ITSVPC.aws_nat_gateway.main: Still creating... [01m30s elapsed]
-module.ITSALB.aws_lb.main: Still creating... [01m30s elapsed]
-module.ITSVPC.aws_nat_gateway.main: Still creating... [01m40s elapsed]
-module.ITSALB.aws_lb.main: Still creating... [01m40s elapsed]
-module.ITSVPC.aws_nat_gateway.main: Still creating... [01m50s elapsed]
-module.ITSALB.aws_lb.main: Still creating... [01m50s elapsed]
-module.ITSVPC.aws_nat_gateway.main: Still creating... [02m00s elapsed]
-module.ITSALB.aws_lb.main: Still creating... [02m00s elapsed]
-module.ITSVPC.aws_nat_gateway.main: Creation complete after 2m9s [id=nat-0c31527f62d2e757e]
-module.ITSALB.aws_lb.main: Still creating... [02m10s elapsed]
-module.ITSVPC.aws_route_table.private_rt: Creating...
-module.ITSVPC.aws_route_table.private_rt: Creation complete after 2s [id=rtb-0d8ef499d724dea71]
-module.ITSVPC.aws_route_table_association.private_subnet_1: Creating...
-module.ITSVPC.aws_route_table_association.private_subnet_2: Creating...
-module.ITSVPC.aws_route_table_association.private_subnet_1: Creation complete after 2s [id=rtbassoc-027f29a4d73317474]
-module.ITSVPC.aws_route_table_association.private_subnet_2: Creation complete after 2s [id=rtbassoc-01696f05bd0581aef]
-module.ITSALB.aws_lb.main: Still creating... [02m20s elapsed]
-module.ITSALB.aws_lb.main: Creation complete after 2m25s [id=arn:aws:elasticloadbalancing:ap-northeast-2:660815084882:loadbalancer/app/tf-lb-20260428142436376600000002/f870b6d54580d6ae]
-module.ITSALB.aws_lb_listener.http: Creating...
-module.ITSALB.aws_lb_listener.http: Creation complete after 2s [id=arn:aws:elasticloadbalancing:ap-northeast-2:660815084882:listener/app/tf-lb-20260428142436376600000002/f870b6d54580d6ae/af4e616bcc6a43ba]
+module.MyALB.aws_lb.main: Creating...
+module.MyALB.aws_lb_target_group.main: Creating...
+module.MyEC2.aws_instance.ec2_main_1: Creating...
+module.MyEC2.aws_instance.ec2_main_2: Creating...
+module.MyALB.aws_lb_target_group.main: Creation complete after 6s [id=arn:aws:elasticloadbalancing:us-east-1:660815084882:targetgroup/main-alb-tg/b1eed905ec94e1ac]
+module.MyALB.aws_lb.main: Still creating... [00m10s elapsed]
+module.MyEC2.aws_instance.ec2_main_2: Still creating... [00m10s elapsed]
+module.MyEC2.aws_instance.ec2_main_1: Still creating... [00m10s elapsed]
+module.MyEC2.aws_instance.ec2_main_1: Creation complete after 18s [id=i-0ee9c2ccf75e4ee4c]
+module.MyEC2.aws_instance.ec2_main_2: Creation complete after 18s [id=i-0a8b2cee49d1ffcfe]
+module.MyALB.aws_lb.main: Still creating... [00m20s elapsed]
+module.MyALB.aws_lb.main: Still creating... [00m30s elapsed]
+module.MyALB.aws_lb.main: Still creating... [00m40s elapsed]
+module.MyALB.aws_lb.main: Still creating... [00m50s elapsed]
+module.MyALB.aws_lb.main: Still creating... [01m00s elapsed]
+module.MyALB.aws_lb.main: Still creating... [01m10s elapsed]
+module.MyALB.aws_lb.main: Still creating... [01m20s elapsed]
+module.MyALB.aws_lb.main: Still creating... [01m30s elapsed]
+module.MyALB.aws_lb.main: Still creating... [01m40s elapsed]
+module.MyALB.aws_lb.main: Still creating... [01m50s elapsed]
+module.MyALB.aws_lb.main: Still creating... [02m00s elapsed]
+module.MyALB.aws_lb.main: Still creating... [02m10s elapsed]
+module.MyALB.aws_lb.main: Still creating... [02m20s elapsed]
+module.MyALB.aws_lb.main: Creation complete after 2m30s [id=arn:aws:elasticloadbalancing:us-east-1:660815084882:loadbalancer/app/main-alb/9ffa26a0ff1ca04f]
+module.MyALB.aws_lb_listener.http: Creating...
+module.MyALB.aws_lb_listener.http: Creation complete after 2s [id=arn:aws:elasticloadbalancing:us-east-1:660815084882:listener/app/main-alb/9ffa26a0ff1ca04f/6c995ced9ded08fe]
 
-Apply complete! Resources: 23 added, 0 changed, 0 destroyed.
+Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
 
 Outputs:
 
 PrivateSubnetIDs = [
-  "subnet-06328d0fc91fb293b",
-  "subnet-00a464f6482409f3d",
+  "subnet-05c7ba45674f5c312",
+  "subnet-0c4f0287287d6720e",
 ]
 PublicSubnetIDs = [
-  "subnet-0836d4e7e061fdda3",
-  "subnet-036e4afddacf1cfb9",
+  "subnet-045033f7b315cd2e1",
+  "subnet-027f3dd27bf339e96",
 ]
-alb_dns_name = "tf-lb-20260428142436376600000002-641899133.ap-northeast-2.elb.amazonaws.com"
-vpc_id = "vpc-0d12b7652cc8ed005"
+alb_dns_name = "main-alb-77338842.us-east-1.elb.amazonaws.com"
+vpc_id = "vpc-0b179596c862f9a05"
